@@ -1,0 +1,26 @@
+meta {
+  name: M5 - Update Meal Plan Non-Owner 403
+  type: http
+  seq: 23
+}
+
+put {
+  url: http://localhost:4000/api/meal-plans/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Unauthorized Meal Plan Update",
+    "date": "2026-12-08",
+    "notes": "Testing ownership protection",
+    "meals": []
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

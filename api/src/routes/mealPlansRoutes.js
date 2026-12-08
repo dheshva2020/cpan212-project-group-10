@@ -1,4 +1,5 @@
 import express from "express";
+
 import {
   getAllMealPlans,
   getMealPlanById,
@@ -7,12 +8,17 @@ import {
   deleteMealPlan
 } from "../controllers/mealPlansController.js";
 
+import requireAuth from "../middleware/requireAuth.js";
+
 const router = express.Router();
 
+// Public routes
 router.get("/", getAllMealPlans);
 router.get("/:id", getMealPlanById);
-router.post("/", createMealPlan);
-router.put("/:id", updateMealPlan);
-router.delete("/:id", deleteMealPlan);
+
+// Protected routes
+router.post("/", requireAuth, createMealPlan);
+router.put("/:id", requireAuth, updateMealPlan);
+router.delete("/:id", requireAuth, deleteMealPlan);
 
 export default router;

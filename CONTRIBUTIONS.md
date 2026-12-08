@@ -1,3 +1,4 @@
+
 # Contributions
 
 ## M1
@@ -47,7 +48,6 @@
 - Successfully built the Next.js frontend.
 - Tested recipe search with the running Express backend.
 
-
 ## M4
 
 ### Syeda Shah (@nowalshah)
@@ -59,7 +59,6 @@
 - Tested the frontend using `npm run build` and confirmed it compiled successfully.
 
 ### Prabu Elangovan (@dheshva2020)
-
 - Integrated MongoDB Atlas with the Express backend using Mongoose.
 - Created Meal and MealPlan database models.
 - Implemented database relationships and schema validation.
@@ -71,3 +70,70 @@
 - Verified frontend and backend integration.
 - Tested meal plan creation, editing, filtering and sorting.
 - Verified successful Next.js production build.
+
+## M5
+
+### Prabu Elangovan (@dheshva2020)
+
+#### User Authentication
+- Created the MongoDB User model with unique email addresses.
+- Implemented password hashing using bcryptjs.
+- Added password validation with a minimum of 8 characters and a maximum of 72 bytes.
+- Prevented password hashes from being returned in API responses.
+- Implemented registration, login, logout and current-user authentication endpoints.
+- Added consistent authentication errors for invalid login credentials.
+
+#### Session Management
+- Implemented express-session with connect-mongo for MongoDB-backed sessions.
+- Configured httpOnly, sameSite and production secure cookie settings.
+- Implemented session regeneration after successful registration and login.
+- Implemented session destruction and cookie removal during logout.
+- Added required SESSION_SECRET environment variable validation.
+
+#### Protected Routes and Ownership
+- Created authentication middleware to protect API operations.
+- Protected all Meal and Meal Plan create, update and delete endpoints.
+- Added ownership fields to the Meal and MealPlan database models.
+- Implemented server-side ownership assignment.
+- Restricted update and delete operations to resource owners.
+- Implemented 401 Unauthorized and 403 Forbidden responses.
+
+#### API Security
+- Integrated Helmet for HTTP security headers.
+- Implemented general API rate limiting.
+- Implemented authentication rate limiting for registration and login.
+- Verified HTTP 429 responses after exceeding the authentication request limit.
+- Enabled Mongoose sanitizeFilter.
+- Improved database validation and error handling.
+
+#### Database and Configuration
+- Improved the database seed script to reset application collections in a dedicated test database.
+- Added two test users, two meals and thirty meal plans.
+- Added ownership relationships to seeded records.
+- Added safeguards against accidental database resets.
+- Updated the backend `.env.example` configuration.
+- Verified that private environment files are ignored and untracked by Git.
+
+#### Testing and Documentation
+- Tested registration, login, logout and current-user endpoints using Bruno.
+- Tested all six unauthenticated create, update and delete operations.
+- Tested non-owner update and delete restrictions for Meals and Meal Plans.
+- Tested authenticated resource creation and owner updates.
+- Tested authentication rate limiting using curl.
+- Created additional Bruno security test requests.
+- Updated the API README with authentication, session management, ownership, environment configuration and security testing instructions.
+- Added reproducible curl testing instructions using session cookie files.
+
+### Syeda Shah (@nowalshah)
+
+#### Assigned M5 Frontend Responsibilities
+- Implement user registration and login pages.
+- Display authentication and validation errors.
+- Implement logout functionality.
+- Update navigation to reflect authentication status.
+- Protect create and edit pages from unauthenticated users.
+- Display edit and delete controls based on resource ownership.
+- Integrate frontend authentication with the Express API.
+- Test frontend authentication and authorization.
+
+Frontend contributions will be finalized after implementation and integration testing.

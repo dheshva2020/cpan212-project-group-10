@@ -1,0 +1,27 @@
+meta {
+  name: Get Current User
+  type: http
+  seq: 14
+}
+
+get {
+  url: http://localhost:4000/api/auth/me
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "user": {
+      "id": "...",
+      "name": "Test User",
+      "email": "m5test@example.com"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

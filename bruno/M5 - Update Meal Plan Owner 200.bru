@@ -1,0 +1,26 @@
+meta {
+  name: M5 - Update Meal Plan Owner 200
+  type: http
+  seq: 26
+}
+
+put {
+  url: http://localhost:4000/api/meal-plans/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Updated Weekly Meal Plan",
+    "date": "2026-12-08",
+    "notes": "Owner update successful",
+    "meals": []
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

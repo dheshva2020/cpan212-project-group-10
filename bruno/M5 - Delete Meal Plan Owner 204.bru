@@ -1,0 +1,16 @@
+meta {
+  name: M5 - Delete Meal Plan Owner 204
+  type: http
+  seq: 28
+}
+
+delete {
+  url: http://localhost:4000/api/meal-plans/db7e9de8-e770-4de9-8a3d-0c2f7b2a32d3
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

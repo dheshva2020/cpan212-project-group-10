@@ -1,0 +1,16 @@
+meta {
+  name: M5 - Delete Meal Non-Owner 403
+  type: http
+  seq: 22
+}
+
+delete {
+  url: http://localhost:4000/api/meals/meal-1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

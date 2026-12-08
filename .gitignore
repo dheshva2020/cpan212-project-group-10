@@ -1,2 +1,24 @@
 node_modules/
+
+# Private environment files
 .env
+.env.local
+.env.*.local
+
+# Keep example configuration
+!.env.example
+
+# Session cookie files
+jar.txt
+jar-*.txt
+cookies.txt
+
+# Local backup files
+web-README-backup.md
+
+# Build output
+.next/
+dist/
+
+# Log files
+*.log
