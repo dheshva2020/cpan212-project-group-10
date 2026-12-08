@@ -1,7 +1,7 @@
 
+import AuthNav from "../components/AuthNav";
 import { Geist, Geist_Mono } from "next/font/google";
 import { RecipeProvider } from "../context/RecipeContext";
-import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,13 +25,9 @@ export default function RootLayout({ children }) {
       <body>
         <RecipeProvider>
           <header style={{ padding: "20px", borderBottom: "1px solid #ddd" }}>
-            <nav style={{ display: "flex", gap: "20px" }}>
-              <Link href="/">Home</Link>
-              <Link href="/meal-plans">Meal Plans</Link>
-              <Link href="/meal-plans/new">Create Meal Plan</Link>
-              <Link href="/recipes">Search Recipes</Link>
-            </nav>
+            <AuthNav />
           </header>
+
           {children}
         </RecipeProvider>
       </body>
