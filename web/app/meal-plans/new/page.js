@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function NewMealPlan() {
@@ -13,6 +13,21 @@ export default function NewMealPlan() {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
   const [saving, setSaving] = useState(false);
+  const [checking, setChecking] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((response) => {
+        if (!response.ok) {
+          router.replace("/login");
+        } else {
+          setChecking(false);
+        }
+      })
+      .catch(() => {
+        router.replace("/login");
+      });
+  }, [router]);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -25,7 +40,6 @@ export default function NewMealPlan() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          userId: "user-1",
           name,
           date,
           notes
@@ -66,6 +80,10 @@ export default function NewMealPlan() {
     }
   }
 
+  if (checking) {
+    return <p>Checking login...</p>;
+  }
+
   return (
     <main>
       <h1>Add Meal Plan</h1>
@@ -79,14 +97,9 @@ export default function NewMealPlan() {
             placeholder="Meal plan name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            aria-invalid={Boolean(fieldErrors.name)}
             required
           />
-          {fieldErrors.name && (
-            <span role="alert" style={{ color: "red" }}>
-              {fieldErrors.name}
-            </span>
-          )}
+          {fieldErrors.name && <p style={{ color: "red" }}>{fieldErrors.name}</p>}
         </p>
 
         <p>
@@ -97,14 +110,9 @@ export default function NewMealPlan() {
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            aria-invalid={Boolean(fieldErrors.date)}
             required
           />
-          {fieldErrors.date && (
-            <span role="alert" style={{ color: "red" }}>
-              {fieldErrors.date}
-            </span>
-          )}
+          {fieldErrors.date && <p style={{ color: "red" }}>{fieldErrors.date}</p>}
         </p>
 
         <p>
@@ -115,13 +123,7 @@ export default function NewMealPlan() {
             placeholder="Notes"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            aria-invalid={Boolean(fieldErrors.notes)}
           />
-          {fieldErrors.notes && (
-            <span role="alert" style={{ color: "red" }}>
-              {fieldErrors.notes}
-            </span>
-          )}
         </p>
 
         <button type="submit" disabled={saving}>
@@ -129,7 +131,7 @@ export default function NewMealPlan() {
         </button>
       </form>
 
-      {error && <p role="alert" style={{ color: "red" }}>{error}</p>}
+      {error && <p style={{ color: "red" }}>{error}</p>}
     </main>
   );
 }

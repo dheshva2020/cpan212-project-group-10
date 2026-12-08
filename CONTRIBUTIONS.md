@@ -124,16 +124,16 @@
 - Updated the API README with authentication, session management, ownership, environment configuration and security testing instructions.
 - Added reproducible curl testing instructions using session cookie files.
 
-### Syeda Shah (@nowalshah)
 
-#### Assigned M5 Frontend Responsibilities
-- Implement user registration and login pages.
-- Display authentication and validation errors.
-- Implement logout functionality.
-- Update navigation to reflect authentication status.
-- Protect create and edit pages from unauthenticated users.
-- Display edit and delete controls based on resource ownership.
-- Integrate frontend authentication with the Express API.
-- Test frontend authentication and authorization.
+## Syeda Shah (@nowalshah)
 
-Frontend contributions will be finalized after implementation and integration testing.
+#### M5 Frontend Contributions
+- Created the Register page and Login page.
+- Added error messages for failed registration and login.
+- Added Logout functionality.
+- Updated the navigation bar to show the logged-in user's name.
+- Added Login and Register links for signed-out users.
+- Added login checks to the Create and Edit Meal Plan pages.
+- Redirected signed-out users to the Login page.
+- Removed the hardcoded userId from Meal Plan creation and editing requests.
+- Tested the frontend using `npm run build`.
