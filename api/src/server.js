@@ -12,6 +12,7 @@ import recipesRoutes from "./routes/recipesRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 4000;
 const isProduction = process.env.NODE_ENV === "production";
 
