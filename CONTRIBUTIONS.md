@@ -139,7 +139,6 @@
 - Tested registration, login, meal plan creation, editing, saving and persistence after refreshing.
 - Tested that users cannot edit or delete another user's meal plans.
 - Successfully tested the frontend production build.
-
 ## M6
 
 ### Syeda Shah (@nowalshah)
@@ -147,8 +146,10 @@
 #### Deployment and Testing
 - Updated the API Node.js engine requirement to `24.x`.
 - Verified the Render backend configuration, including proxy trust and secure production cookies.
-- Tested registration and login on the deployed website.
+- Configured and successfully deployed the Next.js frontend to Vercel.
+- Configured the Vercel environment variable `API_ORIGIN` to connect with the Render backend.
+- Tested registration and login on the deployed Vercel website.
 - Tested meal plan creation, editing, deletion and data persistence.
+- Tested recipe search and external API integration.
 - Tested ownership restrictions using a second account.
-- Worked on deploying the frontend to Vercel.
-- Reviewed the project documentation and M6 submission requirements.
+- Verified that the deployed website works on Vercel.
