@@ -1,5 +1,5 @@
-
 import AuthNav from "../components/AuthNav";
+import ThemeToggle from "../components/ThemeToggle";
 import { Geist, Geist_Mono } from "next/font/google";
 import { RecipeProvider } from "../context/RecipeContext";
 import "./globals.css";
@@ -24,8 +24,9 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <RecipeProvider>
-          <header style={{ padding: "20px", borderBottom: "1px solid #ddd" }}>
+          <header className="main-header">
             <AuthNav />
+            <ThemeToggle />
           </header>
 
           {children}
