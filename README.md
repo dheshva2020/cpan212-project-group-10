@@ -194,7 +194,7 @@ A Dark Mode toggle was added to the application. Users can switch between Light 
 The feature was tested locally and committed to GitHub. 
 
 ## Presentation Video
-Youtube link: 
+Youtube link: https://youtu.be/2Kko3ByVA-A?si=HChZC_IUSsJSy2qE
 
 ## Known Problems
 
