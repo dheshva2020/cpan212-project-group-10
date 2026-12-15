@@ -124,10 +124,9 @@
 - Updated the API README with authentication, session management, ownership, environment configuration and security testing instructions.
 - Added reproducible curl testing instructions using session cookie files.
 
+### Syeda Shah (@nowalshah)
 
-## Syeda Shah (@nowalshah)
-
-#### M5 Frontend Contributions
+#### M5 Frontend Authentication
 - Created the Register page and Login page.
 - Added error messages for failed registration and login.
 - Added Logout functionality.
@@ -136,4 +135,20 @@
 - Added login checks to the Create and Edit Meal Plan pages.
 - Redirected signed-out users to the Login page.
 - Removed the hardcoded userId from Meal Plan creation and editing requests.
-- Tested the frontend using `npm run build`.
+- Integrated frontend authentication with the Express API.
+- Tested registration, login, meal plan creation, editing, saving and persistence after refreshing.
+- Tested that users cannot edit or delete another user's meal plans.
+- Successfully tested the frontend production build.
+
+## M6
+
+### Syeda Shah (@nowalshah)
+
+#### Deployment and Testing
+- Updated the API Node.js engine requirement to `24.x`.
+- Verified the Render backend configuration, including proxy trust and secure production cookies.
+- Tested registration and login on the deployed website.
+- Tested meal plan creation, editing, deletion and data persistence.
+- Tested ownership restrictions using a second account.
+- Worked on deploying the frontend to Vercel.
+- Reviewed the project documentation and M6 submission requirements.
